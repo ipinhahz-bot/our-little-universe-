@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Our Little Universe — Raffy ♡ Velin</title>
+  <meta name="description" content="A little website, made with a lot of love. Special New Year 2027 digital gift from Raffy for Velin.">
+  <meta name="theme-color" content="#21182F">
+
+  <!-- Open Graph tags for WhatsApp preview -->
+  <meta property="og:title" content="Our Little Universe — Raffy ♡ Velin">
+  <meta property="og:description" content="Hi, my favorite person. This little universe is just for you. Happy New Year 2027!">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Elegant Loading Overlay -->
+  <div id="loader" class="loader" aria-live="polite">
+    <div class="loader-content">
+      <div class="loader-orbit">
+        <span class="loader-moon" aria-hidden="true"></span>
+        <span class="loader-star" aria-hidden="true"></span>
+      </div>
+      <p class="loader-title">Our Little Universe</p>
+      <p class="loader-subtitle">Preparing something special for Velin...</p>
+      <div class="loader-bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- Optional Private Passcode Lock Screen -->
+  <div id="lockScreen" class="lock-screen" role="dialog" aria-modal="true" aria-labelledby="lockTitle" hidden>
+    <div class="lock-card">
+      <div class="lock-icon-wrap" aria-hidden="true">
+        <i data-lucide="lock"></i>
+      </div>
+      <p class="eyebrow">Private Universe</p>
+      <h2 id="lockTitle" class="lock-title">Just For You, Velin</h2>
+      <p id="lockHint" class="lock-hint">Masukkan tanggal jadian kita (DDMMYYYY) untuk membuka hadiah ini.</p>
+      <form id="lockForm" class="lock-form" autocomplete="off">
+        <label for="lockPinInput" class="sr-only">Kode sandi</label>
+        <input
+          type="password"
+          id="lockPinInput"
+          class="lock-input"
+          inputmode="numeric"
+          maxlength="24"
+          placeholder="••••••••"
+          required
+        >
+        <p id="lockError" class="lock-error" hidden>Hmm, kodenya belum pas nih sayangg. Coba lagi ya ♡</p>
+        <button type="submit" class="btn-primary lock-submit">
+          <span>Unlock Our Universe</span>
+          <span aria-hidden="true">✨</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Fixed Ambient Universe Background -->
+  <canvas id="starfieldCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+  <div class="nebula-layer" aria-hidden="true">
+    <div class="nebula nebula-1"></div>
+    <div class="nebula nebula-2"></div>
+    <div class="nebula nebula-3"></div>
+  </div>
+  <div id="floatingHeartsLayer" class="floating-hearts-layer" aria-hidden="true"></div>
+
+  <!-- Top Minimal Header -->
+  <header class="site-header" id="siteHeader">
+    <a href="#welcome" class="brand-mark" data-nav="welcome">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>Raffy <span class="heart-inline">♡</span> Velin</span>
+    </a>
+
+    <!-- Desktop Chapter Navigation -->
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      <a href="#welcome" class="nav-link active" data-nav="welcome">Welcome</a>
+      <a href="#memories" class="nav-link" data-nav="memories">Memories</a>
+      <a href="#letter" class="nav-link" data-nav="letter">Letter</a>
+      <a href="#wishes" class="nav-link" data-nav="wishes">Wishes</a>
+      <a href="#timeline" class="nav-link" data-nav="timeline">Journey</a>
+      <a href="#newyear" class="nav-link" data-nav="newyear">2027</a>
+    </nav>
+
+    <!-- Music Player Control -->
+    <div class="music-control">
+      <button type="button" id="musicToggleBtn" class="music-btn" aria-label="Play romantic music" aria-pressed="false">
+        <span class="music-waves" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </span>
+        <i data-lucide="music" class="music-icon" id="musicIcon"></i>
+        <span class="music-label" id="musicLabel">Music</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hidden Audio Element & Custom Upload Fallback -->
+  <audio id="bgAudio" preload="none" loop>
+    <source src="assets/music/our-song.mp3" type="audio/mpeg">
+  </audio>
+  <input type="file" id="audioFileInput" accept="audio/*" hidden>
+
+  <!-- Subtle Music Setup Drawer / Toast -->
+  <div id="musicPopover" class="music-popover" role="dialog" aria-labelledby="musicPopoverTitle" hidden>
+    <div class="music-popover-header">
+      <strong id="musicPopoverTitle">Our Song</strong>
+      <button type="button" class="icon-close-btn" id="closeMusicPopover" aria-label="Close music info">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <p id="musicPopoverMsg" class="music-popover-text">
+      File <code>assets/music/our-song.mp3</code> belum ditambahkan. Kamu bisa taruh file MP3 di folder tersebut atau pilih lagu langsung dari perangkat untuk diputar sekarang.
+    </p>
+    <div class="music-popover-actions">
+      <button type="button" class="btn-soft-sm" id="pickAudioBtn">
+        <i data-lucide="upload"></i>
+        <span>Pilih Lagu</span>
+      </button>
+      <span id="currentTrackName" class="track-name"></span>
+    </div>
+  </div>
+
+  <!-- Main Content: 6 Romantic Chapters -->
+  <main id="mainContent">
+
+    <!-- PAGE 1 — WELCOME -->
+    <section id="welcome" class="chapter chapter-welcome" data-chapter="welcome">
+      <div class="container welcome-inner">
+        <div class="welcome-moon-wrap" aria-hidden="true">
+          <div class="crescent-moon"></div>
+          <span class="moon-spark s1"></span>
+          <span class="moon-spark s2"></span>
+          <span class="moon-spark s3"></span>
+        </div>
+
+        <p class="eyebrow reveal" id="welcomeEyebrow">New Year 2027 Gift</p>
+
+        <h1 class="hero-title reveal" id="welcomeTitle">Our Little Universe</h1>
+
+        <p class="hero-subtitle reveal" id="welcomeSubtitle">A little website, made with a lot of love.</p>
+
+        <p class="hero-note reveal" id="welcomeNote">
+          Hi, my favorite person. This little universe is just for you.
+        </p>
+
+        <div class="couple-badge reveal">
+          <span class="couple-names" id="welcomeNames">Raffy <span class="badge-heart" aria-hidden="true">♡</span> Velin</span>
+          <span class="badge-divider" aria-hidden="true">•</span>
+          <span class="couple-date" id="welcomeDate">12 August 2026</span>
+        </div>
+
+        <p class="days-counter reveal" id="daysCounter" aria-live="polite"></p>
+
+        <div class="welcome-actions reveal">
+          <button type="button" id="openSurpriseBtn" class="btn-primary">
+            <span>Open Your Surprise</span>
+            <span aria-hidden="true">❤️</span>
+          </button>
+        </div>
+      </div>
+
+      <button type="button" class="scroll-cue" data-scroll-to="memories" aria-label="Scroll to Our Memories">
+        <span class="scroll-cue-line"></span>
+      </button>
+    </section>
+
+    <!-- PAGE 2 — OUR MEMORIES -->
+    <section id="memories" class="chapter chapter-memories" data-chapter="memories">
+      <div class="container">
+        <div class="chapter-header reveal">
+          <p class="eyebrow">Chapter 01</p>
+          <h2 class="chapter-title">Our Memories</h2>
+          <p class="chapter-subtitle">Every picture has a story, and every story has you.</p>
+        </div>
+
+        <!-- Gallery Toolbar -->
+        <div class="gallery-toolbar reveal">
+          <div class="gallery-status">
+            <i data-lucide="images"></i>
+            <span id="memoryCountText">0 / 15 memories added</span>
+          </div>
+          <div class="gallery-actions">
+            <label for="bulkUploadInput" class="btn-secondary">
+              <i data-lucide="upload-cloud"></i>
+              <span>Upload Foto</span>
+            </label>
+            <input type="file" id="bulkUploadInput" accept="image/*" multiple hidden>
+            <button type="button" id="clearMemoriesBtn" class="btn-ghost-danger" hidden>
+              <i data-lucide="trash-2"></i>
+              <span>Reset</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="gallery-hint reveal">
+          Pilih banyak foto sekaligus atau ketuk salah satu bingkai untuk menambah foto. Ketuk foto untuk memperbesar & mengedit caption.
+        </p>
+
+        <!-- Scrapbook Polaroid Grid (15 Slots Generated by JS) -->
+        <div id="memoriesGrid" class="scrapbook-grid" aria-label="Our Memories photo gallery"></div>
+
+        <!-- Single-slot file picker -->
+        <input type="file" id="singleSlotInput" accept="image/*" hidden>
+
+        <div class="chapter-footer-nav reveal">
+          <button type="button" class="btn-chapter-next" data-scroll-to="letter">
+            <span>Read My Letter</span>
+            <i data-lucide="arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3 — LOVE LETTER -->
+    <section id="letter" class="chapter chapter-letter" data-chapter="letter">
+      <div class="container letter-container">
+        <div class="chapter-header reveal">
+          <p class="eyebrow">Chapter 02</p>
+          <h2 class="chapter-title">A Letter For You</h2>
+          <p class="chapter-subtitle" id="envelopeHint">Ketuk amplop untuk membuka suratnya ya, sayangg.</p>
+        </div>
+
+        <div class="envelope-stage reveal" id="envelopeStage">
+          <!-- Burst container for small hearts when opening -->
+          <div id="envelopeHearts" class="envelope-hearts" aria-hidden="true"></div>
+
+          <!-- Interactive Envelope -->
+          <button type="button" class="envelope" id="envelopeBtn" aria-expanded="false" aria-controls="letterCard" aria-label="Open love letter envelope">
+            <span class="env-back" aria-hidden="true"></span>
+            <span class="env-paper-peek" aria-hidden="true">
+              <span class="peek-line short"></span>
+              <span class="peek-line"></span>
+              <span class="peek-line med"></span>
+            </span>
+            <span class="env-pocket-left" aria-hidden="true"></span>
+            <span class="env-pocket-right" aria-hidden="true"></span>
+            <span class="env-pocket-bottom" aria-hidden="true"></span>
+            <span class="env-flap" aria-hidden="true"></span>
+            <span class="wax-seal" aria-hidden="true">
+              <span class="wax-seal-text">R♡V</span>
+            </span>
+            <span class="env-tap-label">Tap to open</span>
+          </button>
+
+          <!-- Expanded Comfortable Reading Letter Card -->
+          <article id="letterCard" class="letter-card" hidden>
+            <div class="letter-card-inner">
+              <div class="letter-stamp" aria-hidden="true">
+                <span>From Raffy</span>
+                <span class="stamp-heart">♡</span>
+                <span>For Velin</span>
+              </div>
+
+              <div class="letter-body" id="letterBodyDisplay">
+                <p class="letter-salutation">Hai sayangg,</p>
+
+                <p>Terima kasih sudah hadir di hidup aku. Sejak 12 Agustus 2026, banyak hal sederhana yang terasa lebih indah karena ada kamu di dalamnya.</p>
+
+                <p>Aku tahu aku belum sempurna. Masih banyak hal yang harus aku pelajari, termasuk bagaimana cara membuat kamu selalu merasa dihargai dan disayangi.</p>
+
+                <p>Aku berharap di tahun 2027 kita bisa menjadi lebih baik. Lebih saling memahami, lebih sabar, lebih banyak tertawa, dan selalu berusaha menjaga hubungan ini.</p>
+
+                <p>Aku tidak bisa menjanjikan bahwa semuanya akan selalu mudah, tetapi aku ingin terus berusaha melewati setiap cerita bersama kamu.</p>
+
+                <p>Terima kasih sudah menjadi bagian dari hidup aku.</p>
+
+                <p class="letter-love">I love you, Velin.</p>
+
+                <p class="letter-signature">
+                  With love,<br>
+                  <span>Raffy ❤️</span>
+                </p>
+              </div>
+
+              <div class="letter-actions">
+                <button type="button" id="closeLetterBtn" class="btn-soft-sm">
+                  <i data-lucide="mail"></i>
+                  <span>Tutup Amplop</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="chapter-footer-nav reveal">
+          <button type="button" class="btn-chapter-next" data-scroll-to="wishes">
+            <span>See My Wishes</span>
+            <i data-lucide="arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4 — MY WISHES FOR US -->
+    <section id="wishes" class="chapter chapter-wishes" data-chapter="wishes">
+      <div class="container">
+        <div class="chapter-header reveal">
+          <p class="eyebrow">Chapter 03</p>
+          <h2 class="chapter-title">My Wishes For Us</h2>
+          <p class="chapter-subtitle">Tiga doa kecil yang selalu ingin aku jaga bareng kamu.</p>
+        </div>
+
+        <div class="wishes-grid">
+          <article class="wish-card reveal" tabindex="0">
+            <div class="wish-glow" aria-hidden="true"></div>
+            <div class="wish-number">01</div>
+            <div class="wish-icon-wrap" aria-hidden="true">
+              <i data-lucide="sparkles"></i>
+            </div>
+            <h3 class="wish-title" id="wish1Title">More Laughter</h3>
+            <p class="wish-text" id="wish1Text">Semoga kita punya lebih banyak cerita, tawa, dan kebahagiaan.</p>
+          </article>
+
+          <article class="wish-card reveal" tabindex="0">
+            <div class="wish-glow" aria-hidden="true"></div>
+            <div class="wish-number">02</div>
+            <div class="wish-icon-wrap" aria-hidden="true">
+              <i data-lucide="heart-handshake"></i>
+            </div>
+            <h3 class="wish-title" id="wish2Title">More Understanding</h3>
+            <p class="wish-text" id="wish2Text">Semoga kita semakin memahami dan menghargai satu sama lain.</p>
+          </article>
+
+          <article class="wish-card reveal" tabindex="0">
+            <div class="wish-glow" aria-hidden="true"></div>
+            <div class="wish-number">03</div>
+            <div class="wish-icon-wrap" aria-hidden="true">
+              <i data-lucide="infinity"></i>
+            </div>
+            <h3 class="wish-title" id="wish3Title">Still Together</h3>
+            <p class="wish-text" id="wish3Text">Semoga kita terus tumbuh dan melewati banyak cerita bersama.</p>
+          </article>
+        </div>
+
+        <div class="chapter-footer-nav reveal">
+          <button type="button" class="btn-chapter-next" data-scroll-to="timeline">
+            <span>Our Little Journey</span>
+            <i data-lucide="arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5 — OUR TIMELINE -->
+    <section id="timeline" class="chapter chapter-timeline" data-chapter="timeline">
+      <div class="container">
+        <div class="chapter-header reveal">
+          <p class="eyebrow">Chapter 04</p>
+          <h2 class="chapter-title">Our Little Journey</h2>
+          <p class="chapter-subtitle">Setiap langkah kecil yang berarti sejak awal cerita kita.</p>
+        </div>
+
+        <div class="timeline-toolbar reveal">
+          <button type="button" id="addTimelineBtn" class="btn-secondary">
+            <i data-lucide="plus"></i>
+            <span>Tambah Kenangan</span>
+          </button>
+        </div>
+
+        <div id="timelineList" class="timeline-list" aria-label="Relationship timeline"></div>
+
+        <!-- Timeline Item Photo Picker -->
+        <input type="file" id="timelinePhotoInput" accept="image/*" hidden>
+
+        <div class="chapter-footer-nav reveal">
+          <button type="button" class="btn-chapter-next" data-scroll-to="newyear">
+            <span>Welcome 2027</span>
+            <i data-lucide="sparkles"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 6 — HAPPY NEW YEAR 2027 -->
+    <section id="newyear" class="chapter chapter-newyear" data-chapter="newyear">
+      <canvas id="fireworksCanvas" class="fireworks-canvas" aria-hidden="true"></canvas>
+      <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+      <div class="container newyear-inner">
+        <p class="eyebrow newyear-eyebrow reveal">A New Chapter Awaits</p>
+
+        <h2 class="newyear-title reveal">
+          <span class="newyear-line-top">HAPPY NEW YEAR</span>
+          <span class="newyear-year">2027</span>
+        </h2>
+
+        <p class="newyear-tagline reveal" id="newyearTagline">Another year, another chapter. I still choose you.</p>
+
+        <p class="newyear-message reveal" id="newyearMessage">
+          Sayangg, terima kasih sudah menjadi bagian dari cerita indah aku di tahun ini. Semoga tahun 2027 membawa lebih banyak kebahagiaan untuk kita. Aku berharap masih banyak tahun baru yang bisa kita sambut bersama.
+        </p>
+
+        <div class="newyear-actions reveal">
+          <button type="button" id="makeWishBtn" class="btn-gold">
+            <span>Make a Wish ✨</span>
+          </button>
+        </div>
+
+        <div id="wishRevealCard" class="wish-reveal-card" aria-live="polite" hidden>
+          <p class="wish-reveal-text" id="newyearSecretWish">
+            My only wish is to keep making beautiful memories with you, Velin. ❤️
+          </p>
+        </div>
+
+        <div class="back-home-wrap reveal">
+          <button type="button" id="backHomeBtn" class="btn-ghost-light">
+            <i data-lucide="arrow-up"></i>
+            <span>Kembali ke Halaman Awal</span>
+          </button>
+        </div>
+
+        <footer class="site-footer">
+          <p id="footerCredit">Made with love by Raffy for Velin • Our Little Universe</p>
+          <button type="button" id="openEditorTrigger" class="footer-edit-trigger" aria-label="Buka mode edit Raffy">
+            <i data-lucide="sliders-horizontal"></i>
+            <span>Edit Hadiah</span>
+          </button>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Floating Navigation Dock -->
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a href="#welcome" class="m-nav-item active" data-nav="welcome">
+      <i data-lucide="sparkles"></i>
+      <span>Home</span>
+    </a>
+    <a href="#memories" class="m-nav-item" data-nav="memories">
+      <i data-lucide="images"></i>
+      <span>Memories</span>
+    </a>
+    <a href="#letter" class="m-nav-item" data-nav="letter">
+      <i data-lucide="mail"></i>
+      <span>Letter</span>
+    </a>
+    <a href="#wishes" class="m-nav-item" data-nav="wishes">
+      <i data-lucide="star"></i>
+      <span>Wishes</span>
+    </a>
+    <a href="#timeline" class="m-nav-item" data-nav="timeline">
+      <i data-lucide="calendar-heart"></i>
+      <span>Journey</span>
+    </a>
+    <a href="#newyear" class="m-nav-item" data-nav="newyear">
+      <i data-lucide="party-popper"></i>
+      <span>2027</span>
+    </a>
+  </nav>
+
+  <!-- Lightbox Modal for Memories -->
+  <div id="lightboxModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="modal-backdrop" data-close-lightbox></div>
+    <div class="lightbox-dialog">
+      <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="Close photo viewer">
+        <i data-lucide="x"></i>
+      </button>
+
+      <div class="lightbox-media-wrap">
+        <button type="button" class="lightbox-nav prev" id="lightboxPrevBtn" aria-label="Previous photo">
+          <i data-lucide="chevron-left"></i>
+        </button>
+
+        <figure class="lightbox-figure">
+          <img id="lightboxImg" src="" alt="">
+          <div id="lightboxEmpty" class="lightbox-empty" hidden>
+            <i data-lucide="image-plus"></i>
+            <p>Slot ini belum ada fotonya.</p>
+            <button type="button" id="lightboxUploadBtn" class="btn-secondary">
+              <i data-lucide="upload"></i>
+              <span>Pilih Foto</span>
+            </button>
+          </div>
+        </figure>
+
+        <button type="button" class="lightbox-nav next" id="lightboxNextBtn" aria-label="Next photo">
+          <i data-lucide="chevron-right"></i>
+        </button>
+      </div>
+
+      <div class="lightbox-details">
+        <div class="lightbox-meta">
+          <span id="lightboxTitle" class="lightbox-slot-label">Memory #1</span>
+          <div class="lightbox-photo-actions">
+            <button type="button" id="lightboxReplaceBtn" class="btn-soft-xs">
+              <i data-lucide="refresh-cw"></i>
+              <span>Ganti</span>
+            </button>
+            <button type="button" id="lightboxRemoveBtn" class="btn-danger-xs">
+              <i data-lucide="trash-2"></i>
+              <span>Hapus</span>
+            </button>
+          </div>
+        </div>
+        <label for="lightboxCaptionInput" class="sr-only">Caption foto</label>
+        <input type="text" id="lightboxCaptionInput" class="lightbox-caption-input" maxlength="120" placeholder="Tulis caption manis untuk foto ini...">
+        <p class="lightbox-save-hint" id="lightboxSaveHint">Caption tersimpan otomatis.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Timeline Edit Modal -->
+  <div id="timelineModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="timelineModalTitle" hidden>
+    <div class="modal-backdrop" data-close-timeline-modal></div>
+    <div class="timeline-modal-dialog">
+      <div class="modal-head">
+        <h3 id="timelineModalTitle">Edit Kenangan</h3>
+        <button type="button" class="icon-close-btn" id="closeTimelineModalBtn" aria-label="Close edit modal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <form id="timelineForm" class="timeline-form">
+        <div class="form-group">
+          <label for="tlDateInput">Tanggal</label>
+          <input type="text" id="tlDateInput" maxlength="60" placeholder="Contoh: 12 August 2026" required>
+        </div>
+        <div class="form-group">
+          <label for="tlTitleInput">Judul Kenangan</label>
+          <input type="text" id="tlTitleInput" maxlength="80" placeholder="Contoh: Our First Coffee Date" required>
+        </div>
+        <div class="form-group">
+          <label for="tlStoryInput">Cerita Singkat</label>
+          <textarea id="tlStoryInput" rows="4" maxlength="400" placeholder="Tulis cerita singkat tentang momen ini..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Foto (Opsional)</label>
+          <div class="tl-photo-picker">
+            <img id="tlPhotoPreview" class="tl-photo-preview" src="" alt="Preview foto timeline" hidden>
+            <div class="tl-photo-btns">
+              <button type="button" id="tlChoosePhotoBtn" class="btn-soft-sm">
+                <i data-lucide="image-plus"></i>
+                <span>Pilih Foto</span>
+              </button>
+              <button type="button" id="tlRemovePhotoBtn" class="btn-danger-xs" hidden>
+                <i data-lucide="trash-2"></i>
+                <span>Hapus Foto</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-form-actions">
+          <button type="button" id="tlDeleteBtn" class="btn-ghost-danger">Hapus</button>
+          <div class="right-btns">
+            <button type="button" id="tlCancelBtn" class="btn-soft-sm">Batal</button>
+            <button type="submit" class="btn-primary btn-sm">Simpan</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Reset Dialog -->
+  <div id="confirmModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" hidden>
+    <div class="modal-backdrop" data-close-confirm></div>
+    <div class="confirm-dialog">
+      <h3 id="confirmTitle">Reset Galeri?</h3>
+      <p id="confirmMessage">Semua foto dan caption yang diunggah dari perangkat ini akan dikosongkan kembali.</p>
+      <div class="confirm-actions">
+        <button type="button" id="confirmCancelBtn" class="btn-soft-sm">Batal</button>
+        <button type="button" id="confirmOkBtn" class="btn-danger-solid">Ya, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Mobile Editor Modal (For Raffy) -->
+  <div id="editorModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="editorModalTitle" hidden>
+    <div class="modal-backdrop" data-close-editor></div>
+    <div class="editor-dialog">
+      <div class="modal-head">
+        <div>
+          <h3 id="editorModalTitle">Editor Hadiah Raffy</h3>
+          <p class="editor-subtitle">Edit semua tulisan, kunci privasi, lalu export <code>gift-data.js</code></p>
+        </div>
+        <button type="button" class="icon-close-btn" id="closeEditorBtn" aria-label="Tutup editor">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <div class="editor-tabs" role="tablist">
+        <button type="button" class="editor-tab active" data-tab="texts" role="tab">Tulisan</button>
+        <button type="button" class="editor-tab" data-tab="letter" role="tab">Surat</button>
+        <button type="button" class="editor-tab" data-tab="privacy" role="tab">Kunci &amp; Export</button>
+      </div>
+
+      <form id="editorForm" class="editor-body">
+        <!-- Tab 1: Welcome, Wishes, 2027 -->
+        <div class="editor-pane active" data-pane="texts">
+          <p class="editor-group-label">Halaman 1 — Welcome</p>
+          <div class="form-group">
+            <label for="edWelcomeTitle">Judul Website</label>
+            <input type="text" id="edWelcomeTitle" maxlength="60">
+          </div>
+          <div class="form-group">
+            <label for="edWelcomeSubtitle">Subtitle</label>
+            <input type="text" id="edWelcomeSubtitle" maxlength="100">
+          </div>
+          <div class="form-group">
+            <label for="edWelcomeNote">Sapaan</label>
+            <input type="text" id="edWelcomeNote" maxlength="140">
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="edCreatorName">Nama Kamu</label>
+              <input type="text" id="edCreatorName" maxlength="30">
+            </div>
+            <div class="form-group">
+              <label for="edPartnerName">Nama Pacar</label>
+              <input type="text" id="edPartnerName" maxlength="30">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="edWelcomeDate">Tanggal Jadian (teks)</label>
+            <input type="text" id="edWelcomeDate" maxlength="40">
+          </div>
+
+          <p class="editor-group-label">Halaman 4 — My Wishes For Us</p>
+          <div class="form-group">
+            <label for="edWish1Title">Kartu 1 — Judul</label>
+            <input type="text" id="edWish1Title" maxlength="40">
+            <textarea id="edWish1Text" rows="2" maxlength="180" class="mt-6"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="edWish2Title">Kartu 2 — Judul</label>
+            <input type="text" id="edWish2Title" maxlength="40">
+            <textarea id="edWish2Text" rows="2" maxlength="180" class="mt-6"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="edWish3Title">Kartu 3 — Judul</label>
+            <input type="text" id="edWish3Title" maxlength="40">
+            <textarea id="edWish3Text" rows="2" maxlength="180" class="mt-6"></textarea>
+          </div>
+
+          <p class="editor-group-label">Halaman 6 — Happy New Year 2027</p>
+          <div class="form-group">
+            <label for="edNyTagline">Tagline 2027</label>
+            <input type="text" id="edNyTagline" maxlength="120">
+          </div>
+          <div class="form-group">
+            <label for="edNyMessage">Pesan Utama 2027</label>
+            <textarea id="edNyMessage" rows="4" maxlength="500"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="edNySecretWish">Pesan Setelah Klik "Make a Wish ✨"</label>
+            <textarea id="edNySecretWish" rows="2" maxlength="220"></textarea>
+          </div>
+        </div>
+
+        <!-- Tab 2: Love Letter -->
+        <div class="editor-pane" data-pane="letter">
+          <p class="editor-group-label">Halaman 3 — Isi Surat Cinta</p>
+          <div class="form-group">
+            <label for="edLetterSalutation">Salam Pembuka</label>
+            <input type="text" id="edLetterSalutation" maxlength="60">
+          </div>
+          <div class="form-group">
+            <label for="edLetterParagraphs">Isi Surat (pisahkan paragraf dengan Enter 2x)</label>
+            <textarea id="edLetterParagraphs" rows="10" maxlength="2400"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="edLetterLove">Kalimat Penutup Spesial</label>
+            <input type="text" id="edLetterLove" maxlength="80">
+          </div>
+          <div class="form-group">
+            <label for="edLetterSignFrom">Tanda Tangan</label>
+            <input type="text" id="edLetterSignFrom" maxlength="60" placeholder="Raffy ❤️">
+          </div>
+        </div>
+
+        <!-- Tab 3: Privacy Lock & Export / Import -->
+        <div class="editor-pane" data-pane="privacy">
+          <p class="editor-group-label">Privasi — Kunci Tanggal Jadian</p>
+          <label class="toggle-row">
+            <input type="checkbox" id="edLockEnabled">
+            <span>Aktifkan layar kunci sebelum masuk</span>
+          </label>
+          <div class="form-group">
+            <label for="edLockPin">Kode Sandi (default: 12082026)</label>
+            <input type="text" id="edLockPin" maxlength="24" placeholder="12082026">
+          </div>
+          <div class="form-group">
+            <label for="edLockHint">Petunjuk / Hint</label>
+            <input type="text" id="edLockHint" maxlength="140">
+          </div>
+
+          <p class="editor-group-label">Mode Tampilan</p>
+          <label class="toggle-row">
+            <input type="checkbox" id="edShowEditControls">
+            <span>Tampilkan tombol Upload/Edit di halaman galeri &amp; timeline</span>
+          </label>
+
+          <p class="editor-group-label">Kirim ke HP Velin (Export / Import)</p>
+          <p class="editor-help">
+            Setelah selesai edit semua foto &amp; tulisan di HP, tekan <strong>Export gift-data.js</strong>, lalu ganti file <code>js/gift-data.js</code> sebelum upload ke Netlify Drop / Vercel / GitHub Pages.
+          </p>
+          <div class="export-actions">
+            <button type="button" id="exportGiftDataBtn" class="btn-gold btn-sm-block">
+              <i data-lucide="download"></i>
+              <span>Export gift-data.js</span>
+            </button>
+            <button type="button" id="importGiftDataBtn" class="btn-secondary btn-sm-block">
+              <i data-lucide="upload"></i>
+              <span>Import Backup (.json / .js)</span>
+            </button>
+            <input type="file" id="importGiftFileInput" accept=".json,.js,application/json,text/javascript" hidden>
+          </div>
+        </div>
+
+        <div class="editor-footer">
+          <button type="button" id="editorCancelBtn" class="btn-soft-sm">Tutup</button>
+          <button type="submit" class="btn-primary btn-sm">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Subtle Notification Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/gift-data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
