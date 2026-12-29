@@ -2182,6 +2182,43 @@ code {
   background: rgba(24, 17, 36, 0.88);
 }
 
+/* ---------- Floating Quick Edit Button ---------- */
+.floating-edit-btn {
+  position: fixed;
+  right: 16px;
+  bottom: calc(var(--mobile-nav-h) + 22px + env(safe-area-inset-bottom));
+  z-index: 980;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #f3cce2 0%, var(--pink) 45%, var(--gold) 100%);
+  color: var(--bg-deep);
+  font-size: 0.84rem;
+  font-weight: 700;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), 0 0 22px rgba(233, 185, 213, 0.35);
+  transition: transform 0.2s var(--ease-smooth), box-shadow 0.2s ease;
+}
+
+.floating-edit-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.floating-edit-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.56), 0 0 28px rgba(216, 181, 109, 0.45);
+}
+
+@media (min-width: 1024px) {
+  .floating-edit-btn {
+    right: 26px;
+    bottom: 26px;
+  }
+}
+
 /* ---------- Clean Viewer Mode (when Velin opens the gift) ---------- */
 body.viewer-mode .gallery-toolbar,
 body.viewer-mode .gallery-hint,
@@ -2189,7 +2226,8 @@ body.viewer-mode .timeline-toolbar,
 body.viewer-mode .timeline-edit-btn,
 body.viewer-mode .timeline-media-placeholder,
 body.viewer-mode .lightbox-photo-actions,
-body.viewer-mode .lightbox-save-hint {
+body.viewer-mode .lightbox-save-hint,
+body.viewer-mode .floating-edit-btn {
   display: none !important;
 }
 

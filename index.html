@@ -20,7 +20,7 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
   <!-- Elegant Loading Overlay -->
@@ -164,8 +164,7 @@
 
         <div class="welcome-actions reveal">
           <button type="button" id="openSurpriseBtn" class="btn-primary">
-            <span>Open Your Surprise</span>
-            <span aria-hidden="true">❤️</span>
+            <span id="openSurpriseText">Open Your Surprise ❤️</span>
           </button>
         </div>
       </div>
@@ -179,9 +178,9 @@
     <section id="memories" class="chapter chapter-memories" data-chapter="memories">
       <div class="container">
         <div class="chapter-header reveal">
-          <p class="eyebrow">Chapter 01</p>
-          <h2 class="chapter-title">Our Memories</h2>
-          <p class="chapter-subtitle">Every picture has a story, and every story has you.</p>
+          <p class="eyebrow" id="memoriesEyebrow">Chapter 01</p>
+          <h2 class="chapter-title" id="memoriesTitle">Our Memories</h2>
+          <p class="chapter-subtitle" id="memoriesSubtitle">Every picture has a story, and every story has you.</p>
         </div>
 
         <!-- Gallery Toolbar -->
@@ -226,8 +225,8 @@
     <section id="letter" class="chapter chapter-letter" data-chapter="letter">
       <div class="container letter-container">
         <div class="chapter-header reveal">
-          <p class="eyebrow">Chapter 02</p>
-          <h2 class="chapter-title">A Letter For You</h2>
+          <p class="eyebrow" id="letterEyebrow">Chapter 02</p>
+          <h2 class="chapter-title" id="letterTitle">A Letter For You</h2>
           <p class="chapter-subtitle" id="envelopeHint">Ketuk amplop untuk membuka suratnya ya, sayangg.</p>
         </div>
 
@@ -248,7 +247,7 @@
             <span class="env-pocket-bottom" aria-hidden="true"></span>
             <span class="env-flap" aria-hidden="true"></span>
             <span class="wax-seal" aria-hidden="true">
-              <span class="wax-seal-text">R♡V</span>
+              <span class="wax-seal-text" id="waxSealText">R♡V</span>
             </span>
             <span class="env-tap-label">Tap to open</span>
           </button>
@@ -306,9 +305,9 @@
     <section id="wishes" class="chapter chapter-wishes" data-chapter="wishes">
       <div class="container">
         <div class="chapter-header reveal">
-          <p class="eyebrow">Chapter 03</p>
-          <h2 class="chapter-title">My Wishes For Us</h2>
-          <p class="chapter-subtitle">Tiga doa kecil yang selalu ingin aku jaga bareng kamu.</p>
+          <p class="eyebrow" id="wishesEyebrow">Chapter 03</p>
+          <h2 class="chapter-title" id="wishesTitle">My Wishes For Us</h2>
+          <p class="chapter-subtitle" id="wishesSubtitle">Tiga doa kecil yang selalu ingin aku jaga bareng kamu.</p>
         </div>
 
         <div class="wishes-grid">
@@ -356,9 +355,9 @@
     <section id="timeline" class="chapter chapter-timeline" data-chapter="timeline">
       <div class="container">
         <div class="chapter-header reveal">
-          <p class="eyebrow">Chapter 04</p>
-          <h2 class="chapter-title">Our Little Journey</h2>
-          <p class="chapter-subtitle">Setiap langkah kecil yang berarti sejak awal cerita kita.</p>
+          <p class="eyebrow" id="timelineEyebrow">Chapter 04</p>
+          <h2 class="chapter-title" id="timelineTitle">Our Little Journey</h2>
+          <p class="chapter-subtitle" id="timelineSubtitle">Setiap langkah kecil yang berarti sejak awal cerita kita.</p>
         </div>
 
         <div class="timeline-toolbar reveal">
@@ -388,11 +387,11 @@
       <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
 
       <div class="container newyear-inner">
-        <p class="eyebrow newyear-eyebrow reveal">A New Chapter Awaits</p>
+        <p class="eyebrow newyear-eyebrow reveal" id="nyEyebrow">A New Chapter Awaits</p>
 
         <h2 class="newyear-title reveal">
-          <span class="newyear-line-top">HAPPY NEW YEAR</span>
-          <span class="newyear-year">2027</span>
+          <span class="newyear-line-top" id="nyLineTop">HAPPY NEW YEAR</span>
+          <span class="newyear-year" id="nyYear">2027</span>
         </h2>
 
         <p class="newyear-tagline reveal" id="newyearTagline">Another year, another chapter. I still choose you.</p>
@@ -403,7 +402,7 @@
 
         <div class="newyear-actions reveal">
           <button type="button" id="makeWishBtn" class="btn-gold">
-            <span>Make a Wish ✨</span>
+            <span id="makeWishBtnText">Make a Wish ✨</span>
           </button>
         </div>
 
@@ -595,16 +594,20 @@
       </div>
 
       <form id="editorForm" class="editor-body">
-        <!-- Tab 1: Welcome, Wishes, 2027 -->
+        <!-- Tab 1: Welcome, Memories, Wishes, Timeline, 2027 -->
         <div class="editor-pane active" data-pane="texts">
           <p class="editor-group-label">Halaman 1 — Welcome</p>
+          <div class="form-group">
+            <label for="edWelcomeEyebrow">Label Kecil Atas</label>
+            <input type="text" id="edWelcomeEyebrow">
+          </div>
           <div class="form-group">
             <label for="edWelcomeTitle">Judul Website</label>
             <input type="text" id="edWelcomeTitle">
           </div>
           <div class="form-group">
             <label for="edWelcomeSubtitle">Subtitle</label>
-            <input type="text" id="edWelcomeSubtitle">
+            <textarea id="edWelcomeSubtitle" rows="2"></textarea>
           </div>
           <div class="form-group">
             <label for="edWelcomeNote">Sapaan</label>
@@ -624,8 +627,42 @@
             <label for="edWelcomeDate">Tanggal Jadian (teks)</label>
             <input type="text" id="edWelcomeDate">
           </div>
+          <div class="form-group">
+            <label for="edOpenSurpriseText">Teks Tombol Utama</label>
+            <input type="text" id="edOpenSurpriseText">
+          </div>
+
+          <p class="editor-group-label">Halaman 2 — Our Memories</p>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="edMemoriesEyebrow">Label Chapter</label>
+              <input type="text" id="edMemoriesEyebrow">
+            </div>
+            <div class="form-group">
+              <label for="edMemoriesTitle">Judul Galeri</label>
+              <input type="text" id="edMemoriesTitle">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="edMemoriesSubtitle">Subtitle Galeri</label>
+            <textarea id="edMemoriesSubtitle" rows="2"></textarea>
+          </div>
 
           <p class="editor-group-label">Halaman 4 — My Wishes For Us</p>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="edWishesEyebrow">Label Chapter</label>
+              <input type="text" id="edWishesEyebrow">
+            </div>
+            <div class="form-group">
+              <label for="edWishesTitle">Judul Wishes</label>
+              <input type="text" id="edWishesTitle">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="edWishesSubtitle">Subtitle Wishes</label>
+            <textarea id="edWishesSubtitle" rows="2"></textarea>
+          </div>
           <div class="form-group">
             <label for="edWish1Title">Kartu 1 — Judul</label>
             <input type="text" id="edWish1Title">
@@ -642,7 +679,37 @@
             <textarea id="edWish3Text" rows="3" class="mt-6"></textarea>
           </div>
 
+          <p class="editor-group-label">Halaman 5 — Our Timeline</p>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="edTimelineEyebrow">Label Chapter</label>
+              <input type="text" id="edTimelineEyebrow">
+            </div>
+            <div class="form-group">
+              <label for="edTimelineTitle">Judul Timeline</label>
+              <input type="text" id="edTimelineTitle">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="edTimelineSubtitle">Subtitle Timeline</label>
+            <textarea id="edTimelineSubtitle" rows="2"></textarea>
+          </div>
+
           <p class="editor-group-label">Halaman 6 — Happy New Year 2027</p>
+          <div class="form-group">
+            <label for="edNyEyebrow">Label Kecil Atas</label>
+            <input type="text" id="edNyEyebrow">
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="edNyLineTop">Judul Atas</label>
+              <input type="text" id="edNyLineTop">
+            </div>
+            <div class="form-group">
+              <label for="edNyYear">Tahun</label>
+              <input type="text" id="edNyYear">
+            </div>
+          </div>
           <div class="form-group">
             <label for="edNyTagline">Tagline 2027</label>
             <textarea id="edNyTagline" rows="2"></textarea>
@@ -652,14 +719,40 @@
             <textarea id="edNyMessage" rows="5"></textarea>
           </div>
           <div class="form-group">
-            <label for="edNySecretWish">Pesan Setelah Klik "Make a Wish ✨"</label>
+            <label for="edMakeWishBtnText">Teks Tombol Wish</label>
+            <input type="text" id="edMakeWishBtnText">
+          </div>
+          <div class="form-group">
+            <label for="edNySecretWish">Pesan Setelah Klik Tombol Wish</label>
             <textarea id="edNySecretWish" rows="3"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="edFooterCredit">Teks Footer Bawah</label>
+            <textarea id="edFooterCredit" rows="2"></textarea>
           </div>
         </div>
 
         <!-- Tab 2: Love Letter -->
         <div class="editor-pane" data-pane="letter">
-          <p class="editor-group-label">Halaman 3 — Isi Surat Cinta</p>
+          <p class="editor-group-label">Halaman 3 — Amplop &amp; Isi Surat Cinta</p>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="edLetterEyebrow">Label Chapter</label>
+              <input type="text" id="edLetterEyebrow">
+            </div>
+            <div class="form-group">
+              <label for="edLetterTitle">Judul Halaman Surat</label>
+              <input type="text" id="edLetterTitle">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="edEnvelopeHint">Kalimat Petunjuk di Atas Amplop</label>
+            <textarea id="edEnvelopeHint" rows="2"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="edWaxSealText">Tulisan Segel Amplop</label>
+            <input type="text" id="edWaxSealText" placeholder="R♡V">
+          </div>
           <div class="form-group">
             <label for="edLetterSalutation">Salam Pembuka</label>
             <input type="text" id="edLetterSalutation">
@@ -670,7 +763,7 @@
           </div>
           <div class="form-group">
             <label for="edLetterLove">Kalimat Penutup Spesial</label>
-            <input type="text" id="edLetterLove">
+            <textarea id="edLetterLove" rows="2"></textarea>
           </div>
           <div class="form-group">
             <label for="edLetterSignFrom">Tanda Tangan</label>
@@ -685,6 +778,10 @@
             <input type="checkbox" id="edLockEnabled">
             <span>Aktifkan layar kunci sebelum masuk</span>
           </label>
+          <div class="form-group">
+            <label for="edLockTitle">Judul Layar Kunci</label>
+            <input type="text" id="edLockTitle" placeholder="Just For You, Velin">
+          </div>
           <div class="form-group">
             <label for="edLockPin">Kode Sandi (default: 12082026)</label>
             <input type="text" id="edLockPin" placeholder="12082026">
@@ -725,10 +822,16 @@
     </div>
   </div>
 
+  <!-- Floating Quick Edit Button (only visible in edit mode) -->
+  <button type="button" id="floatingEditBtn" class="floating-edit-btn" aria-label="Edit semua tulisan dan hadiah" hidden>
+    <i data-lucide="pencil"></i>
+    <span>Edit Teks</span>
+  </button>
+
   <!-- Subtle Notification Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="js/gift-data.js"></script>
-  <script src="js/script.js"></script>
+  <script src="js/gift-data.js?v=3"></script>
+  <script src="js/script.js?v=3"></script>
 </body>
 </html>

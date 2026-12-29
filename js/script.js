@@ -134,12 +134,21 @@
   }
 
   const DEFAULT_CONTENT = {
+    welcomeEyebrow: 'New Year 2027 Gift',
     welcomeTitle: 'Our Little Universe',
     welcomeSubtitle: 'A little website, made with a lot of love.',
     welcomeNote: 'Hi, my favorite person. This little universe is just for you.',
     creatorName: 'Raffy',
     partnerName: 'Velin',
     welcomeDate: '12 August 2026',
+    openSurpriseText: 'Open Your Surprise ❤️',
+    memoriesEyebrow: 'Chapter 01',
+    memoriesTitle: 'Our Memories',
+    memoriesSubtitle: 'Every picture has a story, and every story has you.',
+    letterEyebrow: 'Chapter 02',
+    letterTitle: 'A Letter For You',
+    envelopeHint: 'Ketuk amplop untuk membuka suratnya ya, sayangg.',
+    waxSealText: 'R♡V',
     letterSalutation: 'Hai sayangg,',
     letterParagraphs: [
       'Terima kasih sudah hadir di hidup aku. Sejak 12 Agustus 2026, banyak hal sederhana yang terasa lebih indah karena ada kamu di dalamnya.',
@@ -150,15 +159,27 @@
     ],
     letterLove: 'I love you, Velin.',
     letterSignFrom: 'Raffy ❤️',
+    wishesEyebrow: 'Chapter 03',
+    wishesTitle: 'My Wishes For Us',
+    wishesSubtitle: 'Tiga doa kecil yang selalu ingin aku jaga bareng kamu.',
     wishes: [
       { title: 'More Laughter', text: 'Semoga kita punya lebih banyak cerita, tawa, dan kebahagiaan.' },
       { title: 'More Understanding', text: 'Semoga kita semakin memahami dan menghargai satu sama lain.' },
       { title: 'Still Together', text: 'Semoga kita terus tumbuh dan melewati banyak cerita bersama.' },
     ],
+    timelineEyebrow: 'Chapter 04',
+    timelineTitle: 'Our Little Journey',
+    timelineSubtitle: 'Setiap langkah kecil yang berarti sejak awal cerita kita.',
+    nyEyebrow: 'A New Chapter Awaits',
+    nyLineTop: 'HAPPY NEW YEAR',
+    nyYear: '2027',
     nyTagline: 'Another year, another chapter. I still choose you.',
     nyMessage:
       'Sayangg, terima kasih sudah menjadi bagian dari cerita indah aku di tahun ini. Semoga tahun 2027 membawa lebih banyak kebahagiaan untuk kita. Aku berharap masih banyak tahun baru yang bisa kita sambut bersama.',
+    makeWishBtnText: 'Make a Wish ✨',
     nySecretWish: 'My only wish is to keep making beautiful memories with you, Velin. ❤️',
+    footerCredit: 'Made with love by Raffy for Velin • Our Little Universe',
+    lockTitle: 'Just For You, Velin',
     lockEnabled: true,
     lockPin: '12082026',
     lockHint: 'Masukkan tanggal jadian kita (DDMMYYYY) untuk membuka hadiah ini.',
@@ -273,6 +294,7 @@
   const lockCard = lockScreen.querySelector('.lock-card');
 
   const openEditorTrigger = document.getElementById('openEditorTrigger');
+  const floatingEditBtn = document.getElementById('floatingEditBtn');
   const editorModal = document.getElementById('editorModal');
   const closeEditorBtn = document.getElementById('closeEditorBtn');
   const editorCancelBtn = document.getElementById('editorCancelBtn');
@@ -890,7 +912,7 @@
       if (envelopeBtn.classList.contains('is-opening')) return;
       envelopeBtn.classList.add('is-opening');
       envelopeBtn.setAttribute('aria-expanded', 'true');
-      envelopeHint.textContent = 'For my favorite person, Velin. ♡';
+      envelopeHint.textContent = `For my favorite person, ${siteContent.partnerName || 'Velin'}. ♡`;
       burstEnvelopeHearts();
 
       setTimeout(() => {
@@ -904,7 +926,7 @@
       letterCard.hidden = true;
       envelopeBtn.classList.remove('is-hidden', 'is-opening');
       envelopeBtn.setAttribute('aria-expanded', 'false');
-      envelopeHint.textContent = 'Ketuk amplop untuk membuka suratnya ya, sayangg.';
+      envelopeHint.textContent = siteContent.envelopeHint || DEFAULT_CONTENT.envelopeHint;
     });
   }
 
@@ -1330,13 +1352,32 @@
       headerBrand.innerHTML = `<span class="brand-dot" aria-hidden="true"></span><span>${escapeHtml(c.creatorName)} <span class="heart-inline">♡</span> ${escapeHtml(c.partnerName)}</span>`;
     }
 
-    document.getElementById('welcomeTitle').textContent = c.welcomeTitle;
-    document.getElementById('welcomeSubtitle').textContent = c.welcomeSubtitle;
-    document.getElementById('welcomeNote').textContent = c.welcomeNote;
-    document.getElementById('welcomeNames').innerHTML = `${escapeHtml(c.creatorName)} <span class="badge-heart" aria-hidden="true">♡</span> ${escapeHtml(c.partnerName)}`;
-    document.getElementById('welcomeDate').textContent = c.welcomeDate;
+    const setText = (id, val) => {
+      const el = document.getElementById(id);
+      if (el && val !== undefined) el.textContent = val;
+    };
 
-    // Letter
+    // Welcome
+    setText('welcomeEyebrow', c.welcomeEyebrow ?? DEFAULT_CONTENT.welcomeEyebrow);
+    setText('welcomeTitle', c.welcomeTitle);
+    setText('welcomeSubtitle', c.welcomeSubtitle);
+    setText('welcomeNote', c.welcomeNote);
+    document.getElementById('welcomeNames').innerHTML = `${escapeHtml(c.creatorName)} <span class="badge-heart" aria-hidden="true">♡</span> ${escapeHtml(c.partnerName)}`;
+    setText('welcomeDate', c.welcomeDate);
+    setText('openSurpriseText', c.openSurpriseText ?? DEFAULT_CONTENT.openSurpriseText);
+
+    // Memories header
+    setText('memoriesEyebrow', c.memoriesEyebrow ?? DEFAULT_CONTENT.memoriesEyebrow);
+    setText('memoriesTitle', c.memoriesTitle ?? DEFAULT_CONTENT.memoriesTitle);
+    setText('memoriesSubtitle', c.memoriesSubtitle ?? DEFAULT_CONTENT.memoriesSubtitle);
+
+    // Letter header & envelope
+    setText('letterEyebrow', c.letterEyebrow ?? DEFAULT_CONTENT.letterEyebrow);
+    setText('letterTitle', c.letterTitle ?? DEFAULT_CONTENT.letterTitle);
+    setText('envelopeHint', c.envelopeHint ?? DEFAULT_CONTENT.envelopeHint);
+    setText('waxSealText', c.waxSealText ?? DEFAULT_CONTENT.waxSealText);
+
+    // Letter body
     const letterContainer = document.getElementById('letterBodyDisplay');
     if (letterContainer) {
       const paras = Array.isArray(c.letterParagraphs) ? c.letterParagraphs : [];
@@ -1353,23 +1394,33 @@
     }
 
     // Wishes
+    setText('wishesEyebrow', c.wishesEyebrow ?? DEFAULT_CONTENT.wishesEyebrow);
+    setText('wishesTitle', c.wishesTitle ?? DEFAULT_CONTENT.wishesTitle);
+    setText('wishesSubtitle', c.wishesSubtitle ?? DEFAULT_CONTENT.wishesSubtitle);
     if (Array.isArray(c.wishes)) {
       c.wishes.slice(0, 3).forEach((w, i) => {
-        const t = document.getElementById(`wish${i + 1}Title`);
-        const tx = document.getElementById(`wish${i + 1}Text`);
-        if (t) t.textContent = w.title || '';
-        if (tx) tx.textContent = w.text || '';
+        setText(`wish${i + 1}Title`, w.title || '');
+        setText(`wish${i + 1}Text`, w.text || '');
       });
     }
 
+    // Timeline header
+    setText('timelineEyebrow', c.timelineEyebrow ?? DEFAULT_CONTENT.timelineEyebrow);
+    setText('timelineTitle', c.timelineTitle ?? DEFAULT_CONTENT.timelineTitle);
+    setText('timelineSubtitle', c.timelineSubtitle ?? DEFAULT_CONTENT.timelineSubtitle);
+
     // New Year 2027
-    document.getElementById('newyearTagline').textContent = c.nyTagline;
-    document.getElementById('newyearMessage').textContent = c.nyMessage;
-    document.getElementById('newyearSecretWish').textContent = c.nySecretWish;
+    setText('nyEyebrow', c.nyEyebrow ?? DEFAULT_CONTENT.nyEyebrow);
+    setText('nyLineTop', c.nyLineTop ?? DEFAULT_CONTENT.nyLineTop);
+    setText('nyYear', c.nyYear ?? DEFAULT_CONTENT.nyYear);
+    setText('newyearTagline', c.nyTagline);
+    setText('newyearMessage', c.nyMessage);
+    setText('makeWishBtnText', c.makeWishBtnText ?? DEFAULT_CONTENT.makeWishBtnText);
+    setText('newyearSecretWish', c.nySecretWish);
 
     // Footer & lock screen labels
-    document.getElementById('footerCredit').textContent = `Made with love by ${c.creatorName} for ${c.partnerName} • ${c.welcomeTitle}`;
-    lockTitle.textContent = `Just For You, ${c.partnerName}`;
+    setText('footerCredit', c.footerCredit || `Made with love by ${c.creatorName} for ${c.partnerName} • ${c.welcomeTitle}`);
+    lockTitle.textContent = c.lockTitle || `Just For You, ${c.partnerName}`;
     lockHint.textContent = c.lockHint || DEFAULT_CONTENT.lockHint;
 
     // Viewer mode hides edit/upload buttons cleanly when sending to Velin
@@ -1377,6 +1428,9 @@
     const shouldEdit = isEditQueryParam || (c.showEditControls && !hasExportedGiftData);
     document.body.classList.toggle('viewer-mode', !shouldEdit);
     openEditorTrigger.hidden = hasExportedGiftData && !isEditQueryParam;
+    if (floatingEditBtn) {
+      floatingEditBtn.hidden = !shouldEdit;
+    }
   }
 
   function initLockScreen() {
@@ -1413,33 +1467,68 @@
   }
 
   function fillEditorForm() {
-    const c = siteContent;
-    document.getElementById('edWelcomeTitle').value = c.welcomeTitle;
-    document.getElementById('edWelcomeSubtitle').value = c.welcomeSubtitle;
-    document.getElementById('edWelcomeNote').value = c.welcomeNote;
-    document.getElementById('edCreatorName').value = c.creatorName;
-    document.getElementById('edPartnerName').value = c.partnerName;
-    document.getElementById('edWelcomeDate').value = c.welcomeDate;
+    const c = { ...DEFAULT_CONTENT, ...siteContent };
+    const setVal = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.value = val ?? '';
+    };
 
-    document.getElementById('edWish1Title').value = c.wishes[0]?.title || '';
-    document.getElementById('edWish1Text').value = c.wishes[0]?.text || '';
-    document.getElementById('edWish2Title').value = c.wishes[1]?.title || '';
-    document.getElementById('edWish2Text').value = c.wishes[1]?.text || '';
-    document.getElementById('edWish3Title').value = c.wishes[2]?.title || '';
-    document.getElementById('edWish3Text').value = c.wishes[2]?.text || '';
+    // Welcome
+    setVal('edWelcomeEyebrow', c.welcomeEyebrow);
+    setVal('edWelcomeTitle', c.welcomeTitle);
+    setVal('edWelcomeSubtitle', c.welcomeSubtitle);
+    setVal('edWelcomeNote', c.welcomeNote);
+    setVal('edCreatorName', c.creatorName);
+    setVal('edPartnerName', c.partnerName);
+    setVal('edWelcomeDate', c.welcomeDate);
+    setVal('edOpenSurpriseText', c.openSurpriseText);
 
-    document.getElementById('edNyTagline').value = c.nyTagline;
-    document.getElementById('edNyMessage').value = c.nyMessage;
-    document.getElementById('edNySecretWish').value = c.nySecretWish;
+    // Memories
+    setVal('edMemoriesEyebrow', c.memoriesEyebrow);
+    setVal('edMemoriesTitle', c.memoriesTitle);
+    setVal('edMemoriesSubtitle', c.memoriesSubtitle);
 
-    document.getElementById('edLetterSalutation').value = c.letterSalutation;
-    document.getElementById('edLetterParagraphs').value = (c.letterParagraphs || []).join('\n\n');
-    document.getElementById('edLetterLove').value = c.letterLove;
-    document.getElementById('edLetterSignFrom').value = c.letterSignFrom;
+    // Wishes
+    setVal('edWishesEyebrow', c.wishesEyebrow);
+    setVal('edWishesTitle', c.wishesTitle);
+    setVal('edWishesSubtitle', c.wishesSubtitle);
+    setVal('edWish1Title', c.wishes[0]?.title);
+    setVal('edWish1Text', c.wishes[0]?.text);
+    setVal('edWish2Title', c.wishes[1]?.title);
+    setVal('edWish2Text', c.wishes[1]?.text);
+    setVal('edWish3Title', c.wishes[2]?.title);
+    setVal('edWish3Text', c.wishes[2]?.text);
 
+    // Timeline
+    setVal('edTimelineEyebrow', c.timelineEyebrow);
+    setVal('edTimelineTitle', c.timelineTitle);
+    setVal('edTimelineSubtitle', c.timelineSubtitle);
+
+    // New Year 2027
+    setVal('edNyEyebrow', c.nyEyebrow);
+    setVal('edNyLineTop', c.nyLineTop);
+    setVal('edNyYear', c.nyYear);
+    setVal('edNyTagline', c.nyTagline);
+    setVal('edNyMessage', c.nyMessage);
+    setVal('edMakeWishBtnText', c.makeWishBtnText);
+    setVal('edNySecretWish', c.nySecretWish);
+    setVal('edFooterCredit', c.footerCredit);
+
+    // Letter
+    setVal('edLetterEyebrow', c.letterEyebrow);
+    setVal('edLetterTitle', c.letterTitle);
+    setVal('edEnvelopeHint', c.envelopeHint);
+    setVal('edWaxSealText', c.waxSealText);
+    setVal('edLetterSalutation', c.letterSalutation);
+    setVal('edLetterParagraphs', (c.letterParagraphs || []).join('\n\n'));
+    setVal('edLetterLove', c.letterLove);
+    setVal('edLetterSignFrom', c.letterSignFrom);
+
+    // Privacy
     document.getElementById('edLockEnabled').checked = !!c.lockEnabled;
-    document.getElementById('edLockPin').value = c.lockPin || '';
-    document.getElementById('edLockHint').value = c.lockHint || '';
+    setVal('edLockTitle', c.lockTitle || `Just For You, ${c.partnerName}`);
+    setVal('edLockPin', c.lockPin);
+    setVal('edLockHint', c.lockHint);
     document.getElementById('edShowEditControls').checked = c.showEditControls !== false;
   }
 
@@ -1459,6 +1548,9 @@
 
   function initEditor() {
     openEditorTrigger.addEventListener('click', openEditorModal);
+    if (floatingEditBtn) {
+      floatingEditBtn.addEventListener('click', openEditorModal);
+    }
     closeEditorBtn.addEventListener('click', closeEditorModal);
     editorCancelBtn.addEventListener('click', closeEditorModal);
     document.querySelector('[data-close-editor]').addEventListener('click', closeEditorModal);
@@ -1473,43 +1565,56 @@
 
     editorForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const rawParas = document.getElementById('edLetterParagraphs').value
+      const getVal = (id) => document.getElementById(id)?.value.trim() ?? '';
+      const rawParas = getVal('edLetterParagraphs')
         .split(/\n{2,}/)
         .map((s) => s.trim())
         .filter(Boolean);
 
       siteContent = {
         ...siteContent,
-        welcomeTitle: document.getElementById('edWelcomeTitle').value.trim() || DEFAULT_CONTENT.welcomeTitle,
-        welcomeSubtitle: document.getElementById('edWelcomeSubtitle').value.trim(),
-        welcomeNote: document.getElementById('edWelcomeNote').value.trim(),
-        creatorName: document.getElementById('edCreatorName').value.trim() || 'Raffy',
-        partnerName: document.getElementById('edPartnerName').value.trim() || 'Velin',
-        welcomeDate: document.getElementById('edWelcomeDate').value.trim() || '12 August 2026',
+        welcomeEyebrow: getVal('edWelcomeEyebrow'),
+        welcomeTitle: getVal('edWelcomeTitle') || DEFAULT_CONTENT.welcomeTitle,
+        welcomeSubtitle: getVal('edWelcomeSubtitle'),
+        welcomeNote: getVal('edWelcomeNote'),
+        creatorName: getVal('edCreatorName') || 'Raffy',
+        partnerName: getVal('edPartnerName') || 'Velin',
+        welcomeDate: getVal('edWelcomeDate') || '12 August 2026',
+        openSurpriseText: getVal('edOpenSurpriseText') || DEFAULT_CONTENT.openSurpriseText,
+        memoriesEyebrow: getVal('edMemoriesEyebrow'),
+        memoriesTitle: getVal('edMemoriesTitle') || DEFAULT_CONTENT.memoriesTitle,
+        memoriesSubtitle: getVal('edMemoriesSubtitle'),
+        wishesEyebrow: getVal('edWishesEyebrow'),
+        wishesTitle: getVal('edWishesTitle') || DEFAULT_CONTENT.wishesTitle,
+        wishesSubtitle: getVal('edWishesSubtitle'),
         wishes: [
-          {
-            title: document.getElementById('edWish1Title').value.trim(),
-            text: document.getElementById('edWish1Text').value.trim(),
-          },
-          {
-            title: document.getElementById('edWish2Title').value.trim(),
-            text: document.getElementById('edWish2Text').value.trim(),
-          },
-          {
-            title: document.getElementById('edWish3Title').value.trim(),
-            text: document.getElementById('edWish3Text').value.trim(),
-          },
+          { title: getVal('edWish1Title'), text: getVal('edWish1Text') },
+          { title: getVal('edWish2Title'), text: getVal('edWish2Text') },
+          { title: getVal('edWish3Title'), text: getVal('edWish3Text') },
         ],
-        nyTagline: document.getElementById('edNyTagline').value.trim(),
-        nyMessage: document.getElementById('edNyMessage').value.trim(),
-        nySecretWish: document.getElementById('edNySecretWish').value.trim(),
-        letterSalutation: document.getElementById('edLetterSalutation').value.trim(),
+        timelineEyebrow: getVal('edTimelineEyebrow'),
+        timelineTitle: getVal('edTimelineTitle') || DEFAULT_CONTENT.timelineTitle,
+        timelineSubtitle: getVal('edTimelineSubtitle'),
+        nyEyebrow: getVal('edNyEyebrow'),
+        nyLineTop: getVal('edNyLineTop') || DEFAULT_CONTENT.nyLineTop,
+        nyYear: getVal('edNyYear') || DEFAULT_CONTENT.nyYear,
+        nyTagline: getVal('edNyTagline'),
+        nyMessage: getVal('edNyMessage'),
+        makeWishBtnText: getVal('edMakeWishBtnText') || DEFAULT_CONTENT.makeWishBtnText,
+        nySecretWish: getVal('edNySecretWish'),
+        footerCredit: getVal('edFooterCredit'),
+        letterEyebrow: getVal('edLetterEyebrow'),
+        letterTitle: getVal('edLetterTitle') || DEFAULT_CONTENT.letterTitle,
+        envelopeHint: getVal('edEnvelopeHint'),
+        waxSealText: getVal('edWaxSealText') || DEFAULT_CONTENT.waxSealText,
+        letterSalutation: getVal('edLetterSalutation'),
         letterParagraphs: rawParas.length ? rawParas : DEFAULT_CONTENT.letterParagraphs,
-        letterLove: document.getElementById('edLetterLove').value.trim(),
-        letterSignFrom: document.getElementById('edLetterSignFrom').value.trim(),
+        letterLove: getVal('edLetterLove'),
+        letterSignFrom: getVal('edLetterSignFrom'),
         lockEnabled: document.getElementById('edLockEnabled').checked,
-        lockPin: document.getElementById('edLockPin').value.trim() || '12082026',
-        lockHint: document.getElementById('edLockHint').value.trim(),
+        lockTitle: getVal('edLockTitle'),
+        lockPin: getVal('edLockPin') || '12082026',
+        lockHint: getVal('edLockHint'),
         showEditControls: document.getElementById('edShowEditControls').checked,
       };
 
