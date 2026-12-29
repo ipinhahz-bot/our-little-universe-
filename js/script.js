@@ -728,6 +728,9 @@
 
     lightboxTitle.textContent = `Memory #${mem.slot}`;
     lightboxCaptionInput.value = mem.caption || '';
+    const isViewer = document.body.classList.contains('viewer-mode');
+    lightboxCaptionInput.readOnly = isViewer;
+    lightboxCaptionInput.style.height = '';
     lightboxSaveHint.textContent = 'Caption tersimpan otomatis.';
 
     if (mem.src) {
@@ -747,6 +750,9 @@
 
     lightboxModal.hidden = false;
     document.body.classList.add('modal-open');
+    if (isViewer) {
+      lightboxCaptionInput.style.height = `${lightboxCaptionInput.scrollHeight}px`;
+    }
     refreshIcons();
   }
 

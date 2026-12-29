@@ -52,7 +52,6 @@
           id="lockPinInput"
           class="lock-input"
           inputmode="numeric"
-          maxlength="24"
           placeholder="••••••••"
           required
         >
@@ -505,7 +504,7 @@
           </div>
         </div>
         <label for="lightboxCaptionInput" class="sr-only">Caption foto</label>
-        <input type="text" id="lightboxCaptionInput" class="lightbox-caption-input" maxlength="120" placeholder="Tulis caption manis untuk foto ini...">
+        <textarea id="lightboxCaptionInput" class="lightbox-caption-input" rows="2" placeholder="Tulis caption manis untuk foto ini..."></textarea>
         <p class="lightbox-save-hint" id="lightboxSaveHint">Caption tersimpan otomatis.</p>
       </div>
     </div>
@@ -525,15 +524,15 @@
       <form id="timelineForm" class="timeline-form">
         <div class="form-group">
           <label for="tlDateInput">Tanggal</label>
-          <input type="text" id="tlDateInput" maxlength="60" placeholder="Contoh: 12 August 2026" required>
+          <input type="text" id="tlDateInput" placeholder="Contoh: 12 August 2026" required>
         </div>
         <div class="form-group">
           <label for="tlTitleInput">Judul Kenangan</label>
-          <input type="text" id="tlTitleInput" maxlength="80" placeholder="Contoh: Our First Coffee Date" required>
+          <input type="text" id="tlTitleInput" placeholder="Contoh: Our First Coffee Date" required>
         </div>
         <div class="form-group">
           <label for="tlStoryInput">Cerita Singkat</label>
-          <textarea id="tlStoryInput" rows="4" maxlength="400" placeholder="Tulis cerita singkat tentang momen ini..."></textarea>
+          <textarea id="tlStoryInput" rows="4" placeholder="Tulis cerita tentang momen ini..."></textarea>
         </div>
         <div class="form-group">
           <label>Foto (Opsional)</label>
@@ -601,60 +600,60 @@
           <p class="editor-group-label">Halaman 1 — Welcome</p>
           <div class="form-group">
             <label for="edWelcomeTitle">Judul Website</label>
-            <input type="text" id="edWelcomeTitle" maxlength="60">
+            <input type="text" id="edWelcomeTitle">
           </div>
           <div class="form-group">
             <label for="edWelcomeSubtitle">Subtitle</label>
-            <input type="text" id="edWelcomeSubtitle" maxlength="100">
+            <input type="text" id="edWelcomeSubtitle">
           </div>
           <div class="form-group">
             <label for="edWelcomeNote">Sapaan</label>
-            <input type="text" id="edWelcomeNote" maxlength="140">
+            <textarea id="edWelcomeNote" rows="2"></textarea>
           </div>
           <div class="form-row-2">
             <div class="form-group">
               <label for="edCreatorName">Nama Kamu</label>
-              <input type="text" id="edCreatorName" maxlength="30">
+              <input type="text" id="edCreatorName">
             </div>
             <div class="form-group">
               <label for="edPartnerName">Nama Pacar</label>
-              <input type="text" id="edPartnerName" maxlength="30">
+              <input type="text" id="edPartnerName">
             </div>
           </div>
           <div class="form-group">
             <label for="edWelcomeDate">Tanggal Jadian (teks)</label>
-            <input type="text" id="edWelcomeDate" maxlength="40">
+            <input type="text" id="edWelcomeDate">
           </div>
 
           <p class="editor-group-label">Halaman 4 — My Wishes For Us</p>
           <div class="form-group">
             <label for="edWish1Title">Kartu 1 — Judul</label>
-            <input type="text" id="edWish1Title" maxlength="40">
-            <textarea id="edWish1Text" rows="2" maxlength="180" class="mt-6"></textarea>
+            <input type="text" id="edWish1Title">
+            <textarea id="edWish1Text" rows="3" class="mt-6"></textarea>
           </div>
           <div class="form-group">
             <label for="edWish2Title">Kartu 2 — Judul</label>
-            <input type="text" id="edWish2Title" maxlength="40">
-            <textarea id="edWish2Text" rows="2" maxlength="180" class="mt-6"></textarea>
+            <input type="text" id="edWish2Title">
+            <textarea id="edWish2Text" rows="3" class="mt-6"></textarea>
           </div>
           <div class="form-group">
             <label for="edWish3Title">Kartu 3 — Judul</label>
-            <input type="text" id="edWish3Title" maxlength="40">
-            <textarea id="edWish3Text" rows="2" maxlength="180" class="mt-6"></textarea>
+            <input type="text" id="edWish3Title">
+            <textarea id="edWish3Text" rows="3" class="mt-6"></textarea>
           </div>
 
           <p class="editor-group-label">Halaman 6 — Happy New Year 2027</p>
           <div class="form-group">
             <label for="edNyTagline">Tagline 2027</label>
-            <input type="text" id="edNyTagline" maxlength="120">
+            <textarea id="edNyTagline" rows="2"></textarea>
           </div>
           <div class="form-group">
             <label for="edNyMessage">Pesan Utama 2027</label>
-            <textarea id="edNyMessage" rows="4" maxlength="500"></textarea>
+            <textarea id="edNyMessage" rows="5"></textarea>
           </div>
           <div class="form-group">
             <label for="edNySecretWish">Pesan Setelah Klik "Make a Wish ✨"</label>
-            <textarea id="edNySecretWish" rows="2" maxlength="220"></textarea>
+            <textarea id="edNySecretWish" rows="3"></textarea>
           </div>
         </div>
 
@@ -663,19 +662,19 @@
           <p class="editor-group-label">Halaman 3 — Isi Surat Cinta</p>
           <div class="form-group">
             <label for="edLetterSalutation">Salam Pembuka</label>
-            <input type="text" id="edLetterSalutation" maxlength="60">
+            <input type="text" id="edLetterSalutation">
           </div>
           <div class="form-group">
-            <label for="edLetterParagraphs">Isi Surat (pisahkan paragraf dengan Enter 2x)</label>
-            <textarea id="edLetterParagraphs" rows="10" maxlength="2400"></textarea>
+            <label for="edLetterParagraphs">Isi Surat (pisahkan paragraf dengan Enter 2x — tanpa batas panjang)</label>
+            <textarea id="edLetterParagraphs" rows="12"></textarea>
           </div>
           <div class="form-group">
             <label for="edLetterLove">Kalimat Penutup Spesial</label>
-            <input type="text" id="edLetterLove" maxlength="80">
+            <input type="text" id="edLetterLove">
           </div>
           <div class="form-group">
             <label for="edLetterSignFrom">Tanda Tangan</label>
-            <input type="text" id="edLetterSignFrom" maxlength="60" placeholder="Raffy ❤️">
+            <input type="text" id="edLetterSignFrom" placeholder="Raffy ❤️">
           </div>
         </div>
 
@@ -688,11 +687,11 @@
           </label>
           <div class="form-group">
             <label for="edLockPin">Kode Sandi (default: 12082026)</label>
-            <input type="text" id="edLockPin" maxlength="24" placeholder="12082026">
+            <input type="text" id="edLockPin" placeholder="12082026">
           </div>
           <div class="form-group">
             <label for="edLockHint">Petunjuk / Hint</label>
-            <input type="text" id="edLockHint" maxlength="140">
+            <textarea id="edLockHint" rows="2"></textarea>
           </div>
 
           <p class="editor-group-label">Mode Tampilan</p>

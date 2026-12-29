@@ -1474,6 +1474,8 @@ code {
   line-height: 1.85;
   color: #3a2948;
   margin-bottom: 16px;
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 .letter-salutation {
@@ -1616,6 +1618,8 @@ code {
   line-height: 1.7;
   max-width: 280px;
   margin: 0 auto;
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 /* ---------- PAGE 5: OUR TIMELINE ---------- */
@@ -1847,6 +1851,8 @@ code {
   line-height: 1.85;
   color: var(--cream-muted);
   font-weight: 300;
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 .newyear-actions {
@@ -1873,6 +1879,8 @@ code {
   font-style: italic;
   line-height: 1.5;
   color: var(--cream);
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 @keyframes wishRevealPop {
@@ -2192,7 +2200,11 @@ body.viewer-mode .lightbox-caption-input {
   font-family: var(--font-display);
   font-style: italic;
   font-size: 1.15rem;
-  pointer-events: none;
+  resize: none;
+  max-height: none;
+  min-height: 0;
+  padding: 4px 6px;
+  overflow: visible;
 }
 
 /* ---------- Modals ---------- */
@@ -2320,6 +2332,8 @@ body.viewer-mode .lightbox-caption-input {
 
 .lightbox-details {
   padding: 16px 18px 18px;
+  max-height: 36svh;
+  overflow-y: auto;
 }
 
 .lightbox-meta {
@@ -2345,14 +2359,20 @@ body.viewer-mode .lightbox-caption-input {
 
 .lightbox-caption-input {
   width: 100%;
-  min-height: 44px;
+  min-height: 54px;
+  max-height: 180px;
   padding: 10px 14px;
   border-radius: var(--radius-sm);
   border: 1px solid rgba(233, 185, 213, 0.24);
   background: rgba(20, 13, 32, 0.55);
   color: var(--cream);
   font-size: 0.92rem;
+  line-height: 1.5;
   outline: none;
+  resize: vertical;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 .lightbox-caption-input:focus {
